@@ -1,73 +1,148 @@
-# React + TypeScript + Vite
+# Task Board Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive Task Board application built with React and TypeScript. Features a Kanban-style board with drag-and-drop functionality, task management, and persistent storage.
 
-Currently, two official plugins are available:
+![Task Board](https://img.shields.io/badge/React-19.x-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.x-blue)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Kanban Board** - Organize tasks across To Do, In Progress, and Done columns
+- **Drag & Drop** - Move tasks between columns with smooth animations
+- **Task Management** - Create, edit, and delete tasks with priority levels
+- **Priority System** - High, Medium, and Low priority with visual indicators
+- **Tags Support** - Add custom tags to categorize tasks
+- **Due Dates** - Set and track task deadlines
+- **Dark/Light Theme** - Toggle between themes with persistent preference
+- **Responsive Design** - Works seamlessly on desktop and mobile
+- **Data Persistence** - Tasks and preferences saved to localStorage
+- **Static Login** - Simple authentication flow for demo purposes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **React 19** - UI Framework
+- **TypeScript 5** - Type Safety
+- **Vite 7** - Build Tool & Dev Server
+- **Tailwind CSS 4** - Styling
+- **Shadcn/UI** - UI Components
+- **Zustand** - State Management
+- **React Router 7** - Client-side Routing
+- **Lucide React** - Icons
+- **Vitest** - Testing Framework
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Node.js** 18.x or higher
+- **npm** 9.x or higher (or pnpm/yarn)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Live Demo
+
+Deployed Application: https://task-board-app-phi.vercel.app/
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/SmBohidar/task-board-app.git
+   cd task-board-app
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:5173`
+
+### Login Credentials
+
+Use the following demo credentials to log in:
+
+
+ **Email** `intern@demo.com`
+**Password**  `intern123`
+
+> **Note:** These are hardcoded credentials for demonstration purposes. The login form shows placeholders to guide you.
+
+
+## Available Scripts
+
+ Command | Description
+
+ `npm run dev`  -Start development server 
+ `npm run build`  -Build for production 
+ `npm run preview`  -Preview production build 
+ `npm test`  -Run tests with Vitest 
+ `npm run lint`  -Run ESLint 
+
+## Testing
+
+The project includes 20+ test cases across 4 test files:
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm test -- --watch
+
+# Run with coverage
+npm test -- --coverage
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Test Coverage
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **authStore.test.ts** - Authentication flow tests
+- **taskStore.test.ts** - Task CRUD operations
+- **TaskCard.test.tsx** - Component rendering tests
+- **validation.test.ts** - Form validation logic
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## State Management
+
+The app uses **Zustand** for state management with manual persistence:
+
+### Stores
+
+1. **authStore** - Manages authentication state
+   - `isAuthenticated` - Login status
+   - `rememberMe` - Persistence preference
+   - Uses sessionStorage by default, localStorage when "Remember Me" is checked
+
+2. **taskStore** - Manages task data
+   - `tasks` - Array of all tasks
+   - `addTask`, `updateTask`, `deleteTask`, `moveTask` - CRUD operations
+   - Persists to localStorage
+
+3. **themeStore** - Manages theme preference
+   - `theme` - 'light' or 'dark'
+   - Persists to localStorage
+
+## Data Persistence
+
+Data | Storage | Behavior 
+
+Tasks | localStorage | Survives browser close 
+Theme | localStorage | Survives browser close 
+Auth (Remember Me) | localStorage | Survives browser close 
+Auth (No Remember) | sessionStorage | Clears on tab close 
+
+## Reset Board
+
+The Reset Board option restores the application to its default demo state. 
+This clears user-created tasks and reinitializes the board.
+
+## Deployment
+
+The application is deployed using Vercel.
+
+Build configuration:
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Routing handled via `vercel.json`
