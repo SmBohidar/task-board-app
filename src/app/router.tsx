@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { Analytics } from "@vercel/analytics/react"
 import { useAuthStore } from "@/store/authStore"
 import ProtectedRoute from "@/components/auth/ProtectedRoute"
 import Login from "@/pages/Login"
@@ -29,6 +30,7 @@ export default function Router() {
           }
         />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   )
 }
